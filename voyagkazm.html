@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoyageKAZM - Agence de Voyage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff7e00;
+            --dark: #2c3e50;
+            --light: #f4f4f4;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* Loader */
+        #loader {
+            position: fixed; width: 100%; height: 100vh; background: #fff;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.5s;
+        }
+        .spinner { width: 50px; height: 50px; border: 5px solid #eee; border-top: 5px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .loader-hidden { opacity: 0; pointer-events: none; }
+
+        /* Header */
+        header { background: var(--white); padding: 15px 10%; position: fixed; width: 100%; z-index: 1000; box-shadow: var(--shadow); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: bold; text-decoration: none; color: var(--dark); }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        /* Conteneur des boutons d'action */
+        .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+        /* Barre de recherche - Ajustée pour ne pas être fixe au milieu */
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: -30px auto 40px; /* Chevauche légèrement la section hero */
+            background: #fff;
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+        .search-box input { flex: 1; border: none; outline: none; padding: 12px 25px; font-size: 16px; border-radius: 50px; }
+        .search-box button { background: var(--primary); color: white; border: none; padding: 10px 30px; border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+
+        /* Section Accueil (Hero) */
+        .hero {
+            height: 80vh; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+            url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        /* Section À Propos */
+        .about-section { display: flex; align-items: center; gap: 50px; padding: 80px 10%; background: var(--white); }
+        .about-img { flex: 1; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); }
+        .about-img img { width: 100%; display: block; }
+        .about-content { flex: 1; }
+
+        /* Destinations Grid */
+        .section { padding: 60px 10%; }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; position: relative; }
+        .section-title::after { content: ''; width: 80px; height: 4px; background: var(--primary); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+        .destinations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .read-more { color: var(--primary); cursor: pointer; font-weight: bold; display: inline-block; margin-top: 10px; }
+
+        /* Modales */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); overflow-y: auto; }
+        .modal-content { background: white; margin: 5% auto; border-radius: 15px; width: 90%; max-width: 500px; position: relative; overflow: hidden; animation: slideIn 0.3s ease; padding: 30px; }
+        @keyframes slideIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-modal { position: absolute; right: 20px; top: 15px; font-size: 30px; cursor: pointer; color: #aaa; }
+        
+        /* Login spécifique dans la modale */
+        .login-container-modal h2 { margin-bottom: 20px; text-align: center; }
+        .btn-login { width: 100%; padding: 12px; background: var(--dark); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+
+        /* Formulaires */
+        input, textarea, select { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 15px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; }
+        .btn-submit:hover { background: #e67200; box-shadow: 0 5px 15px rgba(255,126,0,0.4); }
+
+        /* Maps & Contact */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        iframe { width: 100%; height: 400px; border-radius: 15px; border: 0; }
+
+        /* Back to Top */
+        #backToTop { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--primary); color: white; border: none; border-radius: 50%; font-size: 24px; cursor: pointer; display: none; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+
+        @media (max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 2.2rem; } .about-section { flex-direction: column; } .nav-actions .btn-login-nav { display: none; } }
+    </style>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div></div>
+
+<header>
+    <nav>
+        <a href="#" class="logo">Voyage<span>KAZM</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#about">À Propos</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-submit btn-login-nav" style="width:auto; padding: 8px 20px; background: var(--dark);" onclick="openLogin()">Connexion</button>
+            <button class="btn-submit" style="width:auto; padding: 8px 20px;" onclick="openBooking()">Réserver</button>
+        </div>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div>
+        <h1>Évadez-vous sans limites</h1>
+        <p style="font-size: 1.2rem;">Les plus belles destinations du monde à portée de clic.</p><br>
+        <button class="btn-submit" style="width:auto;" onclick="window.location.href='#destinations'">Découvrir les offres</button>
+    </div>
+</section>
+
+
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeM('loginModal')">×</span>
+        <div class="login-container-modal">
+            <h2>Connexion</h2>
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Email (admin@test.com)" required>
+                <input type="password" id="password" placeholder="Mot de passe (1234)" required>
+                <button type="submit" class="btn-login">Se connecter</button>
+                <p id="loginMsg" style="text-align:center; margin-top:10px; font-size:14px;"></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<section id="about" class="about-section">
+    <div class="about-img">
+        <img src="c:\Users\marwa\Downloads\voyage-autour-du-monde-illustration_24797-1109.avif" alt="Notre équipe">
+    </div>
+    <div class="about-content">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Qui sommes-nous ?</h2>
+        <p>VoyageKAZM est votre partenaire de confiance depuis 2010. Nous sélectionnons avec passion les meilleurs hôtels et circuits pour vous offrir une expérience inoubliable.</p><br>
+        <ul style="list-style: none;">
+            <li>✅ Assistance 24h/7j pendant votre voyage</li>
+            <li>✅ Paiement sécurisé et flexible</li>
+            <li>✅ Guide local expert inclus</li>
+        </ul>
+    </div>
+</section>
+<div class="search-box">
+    <input type="text" id="destInput" placeholder="Où voulez-vous aller ?" onkeyup="chercherDest()">
+    <button type="button" onclick="chercherDest()">🔍 Rechercher</button>
+</div>
+<section id="destinations" class="section">
+    <h2 class="section-title">Nos Destinations Populaires</h2>
+    <div class="destinations-grid" id="grid"></div>
+</section>
+
+<section id="contact" class="section">
+    <h2 class="section-title">Contact & Accès</h2>
+    <div class="contact-grid">
+        <form class="card-body" style="background:white; border-radius:15px; box-shadow: var(--shadow);">
+            <h3>Nous écrire</h3><br>
+            <input type="text" placeholder="Nom complet" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Votre message..." rows="5"></textarea>
+            <button type="submit" class="btn-submit">Envoyer le message</button>
+        </form>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615672323!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1625123456789!5m2!1sfr!2sfr" allowfullscreen=""></iframe>
+    </div>
+</section>
+
+<div id="detailsModal" class="modal">
+    <div class="modal-content" style="max-width: 700px; padding: 0;">
+        <span class="close-modal" onclick="closeM('detailsModal')" style="color: white; z-index: 10;">×</span>
+        <img id="modalImg" style="width:100%; height:300px; object-fit:cover;" src="" alt="">
+        <div class="modal-body" style="padding: 30px;">
+            <h2 id="modalTitle" style="margin-bottom: 10px;"></h2>
+            <p id="modalPrice" style="color: var(--primary); font-weight: bold; font-size: 1.4rem;"></p>
+            <p id="modalDesc" style="margin: 15px 0; color: #666;"></p>
+            <button class="btn-submit" onclick="goToBooking()">Réserver maintenant</button>
+        </div>
+    </div>
+</div>
+
+<div id="resModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeM('resModal')">×</span>
+        <div class="modal-body">
+            <h2 style="text-align: center; margin-bottom: 25px;">Réservation</h2>
+            <form id="bookingForm">
+                <input type="text" placeholder="Nom complet" required>
+                <input type="email" placeholder="Adresse Email" required>
+                <select id="selectDest" required>
+                    <option value="">Sélectionnez la ville</option>
+                </select>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="date" title="Date de départ" required>
+                    <input type="number" placeholder="Nb Voyageurs" min="1" value="1">
+                </div>
+                <button type="submit" class="btn-submit">Confirmer ma demande</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<button id="backToTop">↑</button>
+
+<script>
+    const destinations = [
+        { name: "Tokyo, Japon", price: "1 4500 DH", img: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600", desc: "Plongez dans l'effervescence de Tokyo. Au programme : visite de temples anciens, shopping à Ginza et dégustation de street food authentique." },
+        { name: "Bali, Indonésie", price: "9800 DH ", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600", desc: "Entre jungle tropicale et plages de sable fin, Bali est le lieu parfait pour se ressourcer et découvrir une culture riche." },
+        { name: "Moscou, Russie", price: "1 1000 DH ", img: "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=600", desc: "Découvrez la majestueuse Place Rouge et les cathédrales aux dômes colorés de la capitale russe." },
+        { name: "Lisbonne, Portugal", price: "6500 DH", img: "https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?w=800", desc: "La ville aux sept collines avec ses tramways jaunes iconiques et ses vues magnifiques sur le Tage depuis l'Alfama." },  
+       { name: "Istanbul, Turquie", price: "7800 DH ", img: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600", desc: "Le carrefour magique entre l'Europe et l'Asie. Incontournable pour ses mosquées et ses bazars." },
+      { name: "Dubaï, Émirats", price: "1 6000 DH", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600", desc: "Entre désert doré et architecture futuriste incroyable." },
+      { name: "Le Caire, Égypte", price: "7 900 DH", img: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=600", desc: "Voyagez dans le temps avec les pyramides de Gizeh et les trésors du Nil." },
+        { name: "New York, USA", price: "1 5500 DH", img: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600", desc: "La ville qui ne dort jamais vous attend. De Central Park à Time Square, l'énergie est partout." },
+        { name: "Zanzibar, Tanzanie", price: "11 500 DH", img: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=600", desc: "Plages de sable blanc et eaux turquoises. Un paradis exotique pour la détente totale." },
+        { name: "Malé, Maldives", price: "18 500 DH", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600", desc: "Luxe et bungalows sur pilotis. La destination de rêve pour les amoureux de la mer." },
+        { name: "Santorin, Grèce", price: "1 2000 DH", img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600", desc: "Le bleu de la mer et le blanc des maisons. Idéal pour un voyage romantique et des photos sublimes." },
+      { name: "Amsterdam, Pays-Bas", price: "8500 DH", img: "https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?w=600", desc: "Explorez les canaux romantiques, les musées d'art de classe mondiale et l'architecture historique fascinante de la Venise du Nord." }, 
+     { name: "Californie, USA", price: "1 8000 DH", img: "https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=600", desc: "Un roadtrip légendaire sur la côte ouest. Des plages de Malibu au célèbre Golden Gate Bridge." },
+       { name: "Rome, Italie", price: "7200 DH", img: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600", desc: "L'histoire à chaque coin de rue. Le Colisée, la fontaine de Trevi et bien sûr, la gastronomie italienne." },
+       { name: "Londres, Royaume-Uni", price: "6 800 DH", img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600", desc: "Visitez Big Ben, le London Eye et profitez du shopping sur Oxford Street." },
+       { name: "Barcelone, Espagne", price: "5 400 DH", img: "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600", desc: "Entre l'architecture de Gaudi et l'ambiance festive des Ramblas." },
+     { name: "Marrakech, Maroc", price: "4 500 DH", img: "https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=600", desc: "Découvrez la magie de la place Jemaa el-Fna, les jardins Majorelle et l'ambiance unique des souks de la ville rouge." },
+     { name: "Paris, France", price: "8 200 DH", img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600", desc: "La ville lumière vous attend. Visitez la Tour Eiffel, le Louvre et profitez d'une croisière romantique sur la Seine." },
+    ];
+
+    const grid = document.getElementById('grid');
+    const selectDest = document.getElementById('selectDest');
+
+    destinations.forEach((d, index) => {
+        grid.innerHTML += `
+            <div class="card">
+                <img src="${d.img}" alt="${d.name}">
+                <div class="card-body">
+                    <h3>${d.name}</h3>
+                    <p>${d.desc.substring(0, 65)}...</p>
+                    <span class="read-more" onclick="openDetails(${index})">Lire Plus ❯</span>
+                </div>
+            </div>
+        `;
+        selectDest.innerHTML += `<option value="${d.name}">${d.name}</option>`;
+    });
+
+    function openLogin() { document.getElementById('loginModal').style.display = "block"; }
+    function openBooking() { document.getElementById('resModal').style.display = "block"; }
+    function openDetails(index) {
+        const d = destinations[index];
+        document.getElementById('modalTitle').innerText = d.name;
+        document.getElementById('modalImg').src = d.img;
+        document.getElementById('modalPrice').innerText = "À partir de " + d.price;
+        document.getElementById('modalDesc').innerText = d.desc;
+        document.getElementById('selectDest').value = d.name;
+        document.getElementById('detailsModal').style.display = "block";
+    }
+    
+    function closeM(id) { document.getElementById(id).style.display = "none"; }
+    function goToBooking() { closeM('detailsModal'); openBooking(); }
+
+    function chercherDest() {
+        let input = document.getElementById('destInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        for (let i = 0; i < cards.length; i++) {
+            let title = cards[i].querySelector('h3').innerText.toLowerCase();
+            cards[i].style.display = title.includes(input) ? "" : "none";
+        }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('password').value;
+        const msg = document.getElementById('loginMsg');
+        if(email === "admin@test.com" && pass === "1234") {
+            msg.style.color = "green";
+            msg.innerText = "Succès ! Redirection...";
+            setTimeout(() => { location.reload(); }, 1500);
+        } else {
+            msg.style.color = "red";
+            msg.innerText = "Identifiants incorrects.";
+        }
+    });
+
+    window.onload = () => document.getElementById('loader').classList.add('loader-hidden');
+    window.onscroll = () => document.getElementById('backToTop').style.display = window.scrollY > 400 ? "block" : "none";
+    document.getElementById('backToTop').onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
+    window.onclick = (e) => { if (e.target.className === 'modal') document.querySelectorAll('.modal').forEach(m => m.style.display = "none"); };
+</script>
+
+</body>
+</html>

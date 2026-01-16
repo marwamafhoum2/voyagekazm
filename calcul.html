@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart JS Calculator</title>
+
+<style>
+  /* -------- GLOBAL STYLE -------- */
+  body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+
+  .calculator {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    width: 320px;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .calculator:hover {
+    transform: translateY(-5px);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #2a5298;
+    letter-spacing: 1px;
+  }
+
+  input, select, button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  input, select {
+    background: #f2f4f7;
+    outline: none;
+    color: #333;
+  }
+
+  button {
+    background: #2a5298;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #1e3c72;
+  }
+
+  #result {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #f8f9fb;
+    font-size: 18px;
+    color: #2a5298;
+    font-weight: bold;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+  }
+
+  footer {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #777;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <h2>Smart Calculator</h2>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number (if needed)">
+  
+  <select id="operation">
+    <option value="add">➕ Add</option>
+    <option value="subtract">➖ Subtract</option>
+    <option value="multiply">✖ Multiply</option>
+    <option value="divide">➗ Divide</option>
+    <option value="sqrt">√ Square Root (1st number)</option>
+    <option value="pow">xʸ Power</option>
+    <option value="round">⟳ Round</option>
+    <option value="sin">sin(x)</option>
+    <option value="cos">cos(x)</option>
+  </select>
+
+  <button onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+
+</div>
+<script>
+  let result = 0;  
+  function calculate() {
+    const num1 = parseFloat(document.getElementById('num1').value);
+    const num2 = parseFloat(document.getElementById('num2').value);
+    const operation = document.getElementById('operation').value;
+    
+    switch(operation) {
+      case 'add':
+        result = num1 + num2;
+        break;
+      case 'subtract':
+        result = num1 - num2;
+        break;
+      case 'multiply':
+        result = num1 * num2;
+        break;
+      case 'divide':
+        result = num2 !== 0 ? num1 / num2 : 'Error: Division by zero';
+        break;
+      case 'sqrt':
+        result = Math.sqrt(num1);
+        break;
+      case 'pow':
+        result = Math.pow(num1, num2);
+        break;
+      case 'round':
+        result = Math.round(num1);
+        break;
+      case 'sin':
+        result = Math.sin(num1);
+        break;
+      case 'cos':
+        result = Math.cos(num1);
+        break;
+      default:
+        result = 'Invalid operation';
+    }
+
+    document.getElementById('result').innerText = result;
+  }
+</script>
+
+
+</body>
+</html>

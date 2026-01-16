@@ -1,0 +1,877 @@
+<!--<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site de Voyage</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <style>
+/* Reset et styles globaux */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+/* Header et Navigation */
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem;
+    transition:  0.3s;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.btn-reservation {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn-reservation:hover {
+    background-color: #ff5252;
+}
+
+/* Menu responsive (hamburger) */
+.responsive-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.responsive-menu div {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* Sections */
+.section {
+    padding: 4rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 80px; /* Pour compenser le header fixe */
+}
+
+#home {
+    background: linear-gradient(to right, #007bff, #00d4ff);
+    color: white;
+    text-align: center;
+    padding: 6rem 1rem;
+}
+
+#home h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+#home p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.home-btn {
+    margin-bottom: 1rem;
+}
+
+/* Formulaire de recherche */
+.find_trip {
+    background-color: white;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.find_trip form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.find_trip div {
+    flex: 1;
+    min-width: 200px;
+}
+
+.find_trip label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.find_trip input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.find_trip button {
+    background-color: #007bff;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition:  0.3s;
+}
+
+.find_trip button:hover {
+    background-color: #0056b3;
+}
+
+/* À propos */
+.img-desc {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.img-desc img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.right h3 {
+    margin-bottom: 1rem;
+}
+
+.right p {
+    margin-bottom: 1rem;
+}
+
+.right a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* Destinations */
+#destinations .content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.box {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+.box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.box .content {
+    padding: 1rem;
+}
+
+.box h4 {
+    margin-bottom: 0.5rem;
+    color: #007bff;
+}
+
+.box p {
+    margin-bottom: 1rem;
+}
+
+.box a {
+    color: #ff6b6b;
+    text-decoration: none;
+}
+
+/* Contact */
+#contact {
+    background-color: white;
+    padding: 4rem 1rem;
+}
+
+#contact h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#contact .left, #contact .right {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+}
+
+#contact label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+#contact input, #contact textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+#contact button {
+    background-color: #007bff;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    transition:  0.3s;
+}
+
+#contact button:hover {
+    background-color: #0056b3;
+}
+
+#contact iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    margin-top: 1rem;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+    }
+    .responsive-menu {
+        display: flex;
+    }
+    .img-desc {
+        flex-direction: column;
+    }
+    #contact .left, #contact .right {
+        width: 100%;
+    }
+}
+    </style>
+</body>
+    <header>
+        <nav>
+            <div class="logo">Site de Voyage</div>
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#desLItinations">Destinations</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="contact" class="btn-reservation">Réserver Maintenant</a>
+        </nav>
+        <div class="responsive-menu"></div>
+    </header>
+    <section id="home" class="section">
+        <h2>Nous suivre </h2>
+        <h2>Voyage en Sécurité </h2>
+        <p>Découvrez 20 destinations fictives pour vos prochaines aventures.</p>
+        <a href="#" class="btn-reservation home-btn">Réserver Maintenant</a><br><br>
+        <button onclick="scrollToSection('destinations')">Explorer</button>
+    </section>
+    <div class="find_trip">
+        <form action="">
+            <div>
+                <label>Pays</label>
+                <input type="text" placeholder="Entrez un pays">
+            </div>
+             <div>
+                <label>Ville</label>
+                <input type="text" placeholder="Entrez une ville">
+            </div>
+             <div>
+                <label>Région</label>
+                <input type="text"placeholder="Entrez une région">
+            </div>
+               <button>voir</button>
+        </form>
+
+    </div>
+
+    <section id="about" class="section">
+        <h2>À propos</h2>
+        <div class="img-desc">
+            <div>
+                <img src="c:\Users\marwa\Downloads\prop.jpg">
+            </div>
+            <div class="right">
+               <h3>Nous voyadeons pour découvrire d'autres vies .</h3>
+               <a href="#">Lire Plus </a>
+            </div>
+        </div>
+       
+        
+    </section>
+    
+    <section id="desLItinations" class="section">
+        <h2>Nos Destinations</h2>
+        <div class="content">
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\paris 2.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Paris</h4>
+                        <p>La Ville Lumière, capitale de la France, est un symbole de l'art, de la mode et de la gastronomie.Avec une histoire riche </p>
+                        <p>    remontant à l'époque romaine . Paris offre une combinaison parfaite de monuments historiques et de vie moderne</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+        </div>
+        
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\marakecche.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Marrakech</h4>
+                        <p> Ville impériale du Maroc, Marrakech est un melting-pot de cultures berbères, arabes et africaines </p>
+                        <p>         connue pour ses souks animés et son architecture islamique.</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+        </div>
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\bali.avif" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Bali</h4>
+                        <p> Île indonésienne paradisiaque, Bali offre des plages, des rizières en terrasses et une spiritualité hindoue. </p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+        
+           <div class="box">
+                <img src="c:\Users\marwa\Downloads\dubai.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Dubai</h4>
+                        <p>Métropole moderne des Émirats Arabes Unis, Dubaï est un hub de luxe et d'innovation </p>
+                        <p>  avec des gratte-ciels iconiques et des plages artificielles.</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+        
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\Londres.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Londres</h4>
+                        <p>Capitale britannique, Londres est une ville cosmopolite avec une histoire royale </p>
+                        <p>  des musées gratuits et une scène culturelle vibrante.</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+        
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\rome.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Rome</h4>
+                        <p>Cœur de l'Empire romain, Rome est un trésor d'histoire antique, d'art </p>
+                        <p>    Renaissance et de cuisine italienne authentique. </p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+        
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\Barcelone.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Barcelone</h4>
+                        <p> Ville catalane dynamique, Barcelone fusionne architecture moderniste</p>
+                        <p>        plages méditerranéennes et culture flamenco</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+       
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\Istanbul.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Istanbul</h4>
+                        <p> Pont entre Europe et Asie, Istanbul est une ville historique avec </p>
+                        <p>   des mosquées ottomanes, des bazars et une cuisine épicée.</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+
+            </div>
+        
+            <div class="box">
+                <img src="c:\Users\marwa\Downloads\New York.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>New York</h4>
+                        <p>La Grosse Pomme, New York est le centre mondial de la finance </p>
+                        <p>    de l'art et de la diversité culturelle.</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+           </div>
+        
+        <div class="box">
+                <img src="c:\Users\marwa\Downloads\Tokyo.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Tokyo</h4>
+                        <p>Capitale japonaise high-tech, Tokyo mélange tradition et modernité </p>
+                        <p>     avec des temples anciens et des quartiers futuristes.</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+        </div>
+            
+       
+        <div class="box">
+                <img src="c:\Users\marwa\Downloads\Amsterdam.jpg" alt="">
+                <div class="content">
+                    <div>
+                        <h4>Amsterdam</h4>
+                        <p>Ville des canaux néerlandaise, Amsterdam est connue pour son </p>
+                        <p>architecture historique, ses vélos et sa tolérance culturelle.</p>
+                    </div>
+                    <a href="#">Lire Plus</a>
+                </div>
+        </div>
+    </section>
+
+   
+
+    <section id="contact"  class="section">
+        <h2>Contact</h2>
+        <div class="left">
+            <label >Nom Complet</label>
+            <input type="text">
+            <label >Email</label>
+            <input type="text">
+            <label >Message</label>
+            <textarea name="" id="" clos="30" rows="10"></textarea>
+         
+        </div>
+        <div class="right">
+            <label>Numéro</label>
+        <input type="text">
+        <label>Date</label>
+        <input type="text">
+        <label>Autres Details</label>
+        <input type="text">
+        <label >Adresse</label>
+        <input type="text">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9914410252427!2d2.291906375315153!3d48.858373600709214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sma!4v1767176535649!5m2!1sfr!2sma" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        
+        </div>
+        <button>Envoyer</button>
+        
+    </section>
+    <footer>
+        <p>&copy; 2025 Voyage . Tous droits réservés.</p>
+    </footer>
+
+    <script >
+        // Menu responsive (hamburger)
+const responsiveMenu = document.querySelector('.responsive-menu');
+const navUl = document.querySelector('nav ul');
+
+responsiveMenu.addEventListener('click', () => {
+    navUl.classList.toggle('active');
+    responsiveMenu.classList.toggle('open');
+});
+
+// Scroll vers les sections
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Validation du formulaire de contact
+const contactForm = document.querySelector('#contact form');
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.querySelector('#contact input[type="text"]:nth-of-type(1)').value;
+        const email = document.querySelector('#contact input[type="text"]:nth-of-type(2)').value;
+        const message = document.querySelector('#contact textarea').value;
+
+        if (!name || !email || !message) {
+            alert('Veuillez remplir tous les champs.');
+            return;
+        }
+        alert('Message envoyé !');
+       
+    });
+}
+
+window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            section.style.opacity = '1';
+            section.style.transform = 'translateY(0)';
+        }
+    });
+});
+
+
+document.querySelectorAll('.section').forEach(section => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(20px)';
+    section.style.transition = 'opacity 0.5s, transform 0.5s';
+});
+</script>
+</body>
+</html>--->
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyage Simple</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full overflow-auto"><!-- Page de connexion -->
+   <div id="loginPage" class="h-full w-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div class="w-full max-w-md mx-4"><!-- Carte de connexion -->
+     <div class="bg-white rounded-2xl shadow-2xl p-8"><!-- Logo et titre -->
+      <div class="text-center mb-8">
+       <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-500 rounded-full mb-4"><span class="text-3xl">✈️</span>
+       </div>
+       <h1 id="siteName" class="text-3xl font-bold text-gray-800 mb-2">Voyage Simple</h1>
+       <p id="welcomeText" class="text-gray-600">Bienvenue sur notre plateforme</p>
+      </div><!-- Message d'information -->
+      <div id="infoMessage" class="hidden mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+       <p class="text-sm text-blue-800 text-center"></p>
+      </div><!-- Formulaire de connexion -->
+      <form id="loginForm" class="space-y-5">
+       <div><label for="email" class="block text-sm font-medium text-gray-700 mb-2"> Adresse email </label> <input type="email" id="email" required placeholder="votreemail@exemple.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+       </div>
+       <div><label for="username" class="block text-sm font-medium text-gray-700 mb-2"> Nom d'utilisateur </label> <input type="text" id="username" required placeholder="Votre nom" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+       </div><button id="loginBtn" type="submit" class="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition shadow-lg hover:shadow-xl"> Se connecter </button>
+      </form><!-- Pied de page -->
+      <div class="mt-6 text-center text-sm text-gray-500">
+       <p>Entrez vos informations pour accéder au site</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Page principale (cachée au départ) -->
+   <div id="mainPage" class="hidden h-full w-full flex flex-col bg-gray-50"><!-- En-tête -->
+    <header class="bg-white shadow-sm py-4 px-6">
+     <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center"><span class="text-xl">✈️</span>
+       </div><span id="headerName" class="text-xl font-bold text-gray-800">Voyage Simple</span>
+      </div>
+      <div class="flex items-center gap-4"><span id="userWelcome" class="text-gray-600 hidden md:block"></span> <button id="logoutBtn" class="px-4 py-2 bg-red-500 text-white rounded-lg font-medium hover:bg-red-600 transition text-sm"> Se déconnecter </button>
+      </div>
+     </div>
+    </header><!-- Contenu principal -->
+    <main class="flex-1 overflow-auto"><!-- Section héro -->
+     <section class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-20 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+       <h2 class="text-4xl md:text-5xl font-bold mb-4">Découvrez le monde</h2>
+       <p class="text-xl mb-8 text-blue-100">Réservez vos voyages de rêve en quelques clics</p><button class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition shadow-lg"> Explorer les destinations </button>
+      </div>
+     </section><!-- Destinations -->
+     <section class="py-16 px-6">
+      <div class="max-w-6xl mx-auto">
+       <h3 class="text-3xl font-bold text-gray-800 mb-10 text-center">Destinations populaires</h3>
+       <div class="grid md:grid-cols-3 gap-6"><!-- Destination 1 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+         <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"><span class="text-7xl">🏖️</span>
+         </div>
+         <div class="p-6">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Paris</h4>
+          <p class="text-gray-600 mb-4 text-sm">La ville lumière et ses monuments</p>
+          <div class="flex items-center justify-between"><span class="text-2xl font-bold text-blue-600">599€</span> <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition"> Réserver </button>
+          </div>
+         </div>
+        </div><!-- Destination 2 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+         <div class="h-48 bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center"><span class="text-7xl">🏝️</span>
+         </div>
+         <div class="p-6">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Maldives</h4>
+          <p class="text-gray-600 mb-4 text-sm">Plages paradisiaques et eaux cristallines</p>
+          <div class="flex items-center justify-between"><span class="text-2xl font-bold text-blue-600">1499€</span> <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition"> Réserver </button>
+          </div>
+         </div>
+        </div><!-- Destination 3 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+         <div class="h-48 bg-gradient-to-br from-orange-400 to-red-600 flex items-center justify-center"><span class="text-7xl">🗼</span>
+         </div>
+         <div class="p-6">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Tokyo</h4>
+          <p class="text-gray-600 mb-4 text-sm">Culture japonaise et technologie</p>
+          <div class="flex items-center justify-between"><span class="text-2xl font-bold text-blue-600">1199€</span> <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition"> Réserver </button>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Avantages -->
+     <section class="py-16 px-6 bg-white">
+      <div class="max-w-6xl mx-auto">
+       <h3 class="text-3xl font-bold text-gray-800 mb-10 text-center">Pourquoi nous choisir ?</h3>
+       <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+         <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">💰</span>
+         </div>
+         <h4 class="font-bold text-gray-800 mb-2">Meilleurs prix</h4>
+         <p class="text-gray-600 text-sm">Garantie du prix le plus bas</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🛡️</span>
+         </div>
+         <h4 class="font-bold text-gray-800 mb-2">Sécurité</h4>
+         <p class="text-gray-600 text-sm">Paiement 100% sécurisé</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">📞</span>
+         </div>
+         <h4 class="font-bold text-gray-800 mb-2">Support 24/7</h4>
+         <p class="text-gray-600 text-sm">Assistance à tout moment</p>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main><!-- Pied de page -->
+    <footer class="bg-gray-800 text-white py-8 px-6">
+     <div class="max-w-6xl mx-auto text-center">
+      <p class="text-gray-400">© 2024 Voyage Simple - Tous droits réservés</p>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_name: "Voyage Simple",
+      welcome_text: "Bienvenue sur notre plateforme",
+      login_button: "Se connecter",
+      primary_color: "#3b82f6",
+      secondary_color: "#ffffff",
+      text_color: "#1f2937",
+      accent_color: "#10b981",
+      button_color: "#ef4444",
+      font_family: "Poppins",
+      font_size: 16
+    };
+
+    let currentUser = null;
+
+    // Gestion du formulaire de connexion
+    document.getElementById('loginForm'). addEventListener(' submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const username = document.getElementById('username').value;
+      
+      if (email && username) {
+        currentUser = { email, username };
+        showMainPage();
+      }
+    });
+
+    // Gestion de la déconnexion
+    document.getElementById('logoutBtn'). addEventListener( ' click', function() {
+      currentUser = null;
+      showLoginPage();
+    });
+
+    function showMainPage() {
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('mainPage').classList.remove('hidden');
+      document.getElementById('userWelcome').textContent = `Bonjour, ${currentUser.username}`;
+    }
+
+    function showLoginPage() {
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('mainPage').classList.add('hidden');
+      document.getElementById('loginForm').reset();
+    }
+
+    function showMessage(text) {
+      const msg = document.getElementById('infoMessage');
+      msg.querySelector('p').textContent = text;
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 3000);
+    }
+
+    async function onConfigChange(config) {
+      const c = { ...defaultConfig, ...config };
+      
+      // Mise à jour des textes
+      document.getElementById('siteName').textContent = c.site_name;
+      document.getElementById('headerName').textContent = c.site_name;
+      document.getElementById('welcomeText').textContent = c.welcome_text;
+      document.getElementById('loginBtn').textContent = c.login_button;
+
+      // Mise à jour des couleurs
+      document.getElementById('loginBtn').style.backgroundColor = c.primary_color;
+      
+      // Mise à jour des polices
+      const fontStack = `${c.font_family}, sans-serif`;
+      document.body.style.fontFamily = fontStack;
+
+      // Mise à jour des tailles de police
+      const base = c.font_size;
+      document.getElementById('siteName').style.fontSize = `${base * 1.875}px`;
+      document.getElementById('welcomeText').style.fontSize = `${base}px`;
+    }
+
+    function mapToCapabilities(config) {
+      const c = { ...defaultConfig, ...config };
+      return {
+        recolorables: [
+          {
+            get: () => c.primary_color,
+            set: (v) => { c.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+          },
+          {
+            get: () => c.secondary_color,
+            set: (v) => { c.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+          },
+          {
+            get: () => c.text_color,
+            set: (v) => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => c.accent_color,
+            set: (v) => { c.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+          },
+          {
+            get: () => c.button_color,
+            set: (v) => { c.button_color = v; window.elementSdk.setConfig({ button_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => c.font_family,
+          set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => c.font_size,
+          set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      const c = { ...defaultConfig, ...config };
+      return new Map([
+        ["site_name", c.site_name],
+        ["welcome_text", c.welcome_text],
+        ["login_button", c.login_button]
+      ]);
+    }
+
+    // Initialisation du SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bcb60b257f3750d',t:'MTc2ODIwNzUyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
